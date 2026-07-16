@@ -13,9 +13,15 @@
 // limitations under the License.
 
 import * as core from '@actions/core';
+import {spawnSync} from 'child_process';
+import {cpSync, mkdtempSync, readFileSync, rmSync} from 'fs';
 import {afterEach, beforeEach, describe, it} from 'mocha';
+import {tmpdir} from 'os';
+import {join, resolve} from 'path';
 import * as sinon from 'sinon';
 import {outputPullRequests, outputReleases} from '../action';
+import {VERSION as CORE_VERSION} from '../src';
+import {VERSION} from '../src/package-version';
 import {CreatedRelease} from '../src/manifest';
 import {PullRequest} from '../src/pull-request';
 
@@ -30,6 +36,59 @@ describe('GitHub Action output compatibility', () => {
 
   afterEach(() => {
     sandbox.restore();
+  });
+
+  it('exports the bundled version through the public API', () => {
+    sinon.assert.match(VERSION, CORE_VERSION);
+  });
+
+  it('runs the bundle from a nested GitHub Actions checkout', () => {
+    const temporaryRoot = mkdtempSync(join(tmpdir(), 'release-please-action-'));
+    try {
+      const actionRoot = join(
+        temporaryRoot,
+        '_actions',
+        'cafemedia',
+        'release-please',
+        'commit-sha'
+      );
+      const nestedDist = join(actionRoot, 'dist');
+      cpSync(resolve('dist'), nestedDist, {recursive: true});
+
+      const result = spawnSync(
+        process.execPath,
+        [join(nestedDist, 'index.js')],
+        {
+          cwd: temporaryRoot,
+          encoding: 'utf8',
+          env: {
+            ...process.env,
+            GITHUB_REPOSITORY: 'cafemedia/release-please',
+            INPUT_TOKEN: 'test-token',
+            'INPUT_TARGET-BRANCH': 'main',
+            'INPUT_SKIP-GITHUB-RELEASE': 'true',
+            'INPUT_SKIP-GITHUB-PULL-REQUEST': 'true',
+          },
+        }
+      );
+
+      if (result.status !== 0) {
+        throw new Error(
+          `nested action exited with ${result.status}: ${result.stdout}${result.stderr}`
+        );
+      }
+    } finally {
+      rmSync(temporaryRoot, {recursive: true, force: true});
+    }
+  });
+
+  it('does not load package metadata from outside the action bundle', () => {
+    const bundle = readFileSync(resolve('dist/index.js'), 'utf8');
+    if (bundle.includes('eval("require")("../../package.json")')) {
+      throw new Error(
+        'action bundle contains a runtime lookup for ../../package.json'
+      );
+    }
   });
 
   it('emits release-please-action v4 outputs for component releases', () => {

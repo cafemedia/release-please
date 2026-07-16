@@ -17,14 +17,13 @@ import {GitHub} from '../src/github';
 import {GitHubCreateOptions} from '../src/github-api';
 import {CreatedRelease, Manifest} from '../src/manifest';
 import {PullRequest} from '../src/pull-request';
-import packageJson = require('../package.json');
+import {VERSION} from '../src/package-version';
 
 const DEFAULT_CONFIG_FILE = 'release-please-config.json';
 const DEFAULT_MANIFEST_FILE = '.release-please-manifest.json';
 const DEFAULT_GITHUB_API_URL = 'https://api.github.com';
 const DEFAULT_GITHUB_GRAPHQL_URL = 'https://api.github.com';
 const DEFAULT_GITHUB_SERVER_URL = 'https://github.com';
-const VERSION = packageJson.version;
 
 interface Proxy {
   host: string;

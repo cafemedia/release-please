@@ -61,7 +61,4 @@ export {Logger, setLogger} from './util/logger';
 export {GitHub} from './github';
 export const configSchema = require('../../schemas/config.json');
 export const manifestSchema = require('../../schemas/manifest.json');
-
-// x-release-please-start-version
-export const VERSION = '17.10.3';
-// x-release-please-end
+export {VERSION} from './package-version';

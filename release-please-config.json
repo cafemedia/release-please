@@ -5,7 +5,7 @@
   "packages": {
     ".": {
       "extra-files": [
-        "src/index.ts"
+        "src/package-version.ts"
       ]
     }
   }

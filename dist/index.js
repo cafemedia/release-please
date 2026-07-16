@@ -82610,6 +82610,7 @@ const logger_1 = __nccwpck_require__(96618);
 const graphql_1 = __nccwpck_require__(70007);
 const https_proxy_agent_1 = __nccwpck_require__(3669);
 const http_proxy_agent_1 = __nccwpck_require__(81970);
+const package_version_1 = __nccwpck_require__(24158);
 exports.GH_API_URL = 'https://api.github.com';
 exports.GH_GRAPHQL_URL = 'https://api.github.com';
 exports.MAX_SLEEP_SECONDS = 20;
@@ -82856,7 +82857,6 @@ class GitHubApi {
         var _a, _b, _c, _d;
         const apiUrl = (_a = options.apiUrl) !== null && _a !== void 0 ? _a : exports.GH_API_URL;
         const graphqlUrl = (_b = options.graphqlUrl) !== null && _b !== void 0 ? _b : exports.GH_GRAPHQL_URL;
-        const releasePleaseVersion = (__nccwpck_require__(40111).version);
         const apis = (_c = options.octokitAPIs) !== null && _c !== void 0 ? _c : {
             octokit: new rest_1.Octokit({
                 baseUrl: apiUrl,
@@ -82869,7 +82869,7 @@ class GitHubApi {
             request: request_1.request.defaults({
                 baseUrl: apiUrl,
                 headers: {
-                    'user-agent': `release-please/${releasePleaseVersion}`,
+                    'user-agent': `release-please/${package_version_1.VERSION}`,
                     Authorization: `token ${options.token}`,
                 },
                 fetch: options.fetch,
@@ -82881,7 +82881,7 @@ class GitHubApi {
                     fetch: options.fetch,
                 },
                 headers: {
-                    'user-agent': `release-please/${releasePleaseVersion}`,
+                    'user-agent': `release-please/${package_version_1.VERSION}`,
                     Authorization: `token ${options.token}`,
                     'content-type': 'application/vnd.github.v3+json',
                 },
@@ -85223,6 +85223,33 @@ function tagMatchesConfig(tag, branchComponent, includeComponentInTag) {
     return ((includeComponentInTag && tag.component === branchComponent) ||
         (!includeComponentInTag && !tag.component));
 }
+
+
+/***/ }),
+
+/***/ 24158:
+/***/ ((__unused_webpack_module, exports) => {
+
+"use strict";
+
+// Copyright 2026 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.VERSION = void 0;
+// x-release-please-start-version
+exports.VERSION = '17.10.3';
+// x-release-please-end
 
 
 /***/ }),
@@ -97186,14 +97213,6 @@ exports.CustomVersionUpdate = CustomVersionUpdate;
 
 /***/ }),
 
-/***/ 40111:
-/***/ ((module) => {
-
-module.exports = eval("require")("../../package.json");
-
-
-/***/ }),
-
 /***/ 42613:
 /***/ ((module) => {
 
@@ -108203,14 +108222,6 @@ JSONPath.prototype.vm = vm;
 exports.JSONPath = JSONPath;
 
 
-/***/ }),
-
-/***/ 8330:
-/***/ ((module) => {
-
-"use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"release-please","version":"17.10.3","description":"generate release PRs based on the conventionalcommits.org spec","main":"./build/src/index.js","bin":"./build/src/bin/release-please.js","scripts":{"test":"cross-env ENVIRONMENT=test LC_ALL=en c8 mocha --recursive --timeout=5000 build/test","prebuild:action":"node -e \\"require(\'fs\').rmSync(\'dist\', {recursive: true, force: true})\\"","build:action":"ncc build action/index.ts -o dist --quiet","docs":"echo add docs tests","test:snap":"cross-env SNAPSHOT_UPDATE=1 LC_ALL=en npm test","clean":"gts clean","prepare":"npm run compile","lint":"gts check","compile":"tsc -p .","fix":"gts fix","pretest":"npm run compile"},"files":["build/src","templates","!build/src/**/*.map","schemas"],"repository":"googleapis/release-please","keywords":["release","conventional-commits"],"author":"Google Inc.","license":"Apache-2.0","bugs":{"url":"https://github.com/googleapis/release-please/issues"},"homepage":"https://github.com/googleapis/release-please#readme","config":{"snap-shot-it":{"sortSnapshots":true}},"devDependencies":{"@actions/core":"^2.0.3","@octokit/types":"^9.0.0","@types/async-retry":"^1.4.9","@types/chai":"^4.1.7","@types/diff":"^5.0.2","@types/iarna__toml":"^2.0.1","@types/inquirer":"^9.0.3","@types/js-yaml":"^4.0.0","@types/jsonpath":"^0.2.0","@types/mocha":"^10.0.0","@types/node":"^22.0.0","@types/npmlog":"^7.0.0","@types/semver":"^7.0.0","@types/sinon":"^17.0.0","@types/xmldom":"^0.1.31","@types/yargs":"^17.0.0","@vercel/ncc":"^0.38.4","ajv":"^8.11.0","ajv-formats":"^3.0.0","c8":"^10.0.0","chai":"^4.2.0","config-chain":"^1.1.13","cross-env":"^7.0.0","gts":"^3.1.0","mocha":"^10.8.2","nock":"^13.0.0","node-fetch":"^2.6.0","sinon":"18.0.1","snap-shot-it":"^7.9.10"},"dependencies":{"@conventional-commits/parser":"^0.4.1","@google-automations/git-file-utils":"^3.0.0","@iarna/toml":"^3.0.0","@octokit/graphql":"^7.1.0","@octokit/request":"^8.3.1","@octokit/request-error":"^5.1.0","@octokit/rest":"^20.1.1","@types/npm-package-arg":"^6.1.0","@xmldom/xmldom":"^0.8.4","async-retry":"^1.3.3","chalk":"^4.0.0","conventional-changelog-conventionalcommits":"^6.0.0","conventional-changelog-writer":"^6.0.0","conventional-commits-filter":"^3.0.0","detect-indent":"^6.1.0","diff":"^8.0.3","figures":"^3.0.0","http-proxy-agent":"^7.0.0","https-proxy-agent":"^7.0.0","js-yaml":"^4.3.0","jsonpath-plus":"^10.0.0","node-html-parser":"^6.0.0","parse-github-repo-url":"^1.4.1","semver":"^7.5.3","type-fest":"^3.0.0","typescript":"^4.6.4","unist-util-visit":"^2.0.3","unist-util-visit-parents":"^3.1.1","xpath":"^0.0.34","yaml":"^2.2.2","yargs":"^17.0.0"},"engines":{"node":">=22.0.0"},"overrides":{"tmp":"^0.2.7","serialize-javascript":"^7.0.5","js-yaml":"^4.3.0"}}');
-
 /***/ })
 
 /******/ 	});
@@ -108287,13 +108298,12 @@ exports.outputPullRequests = exports.outputReleases = exports.main = void 0;
 const core = __nccwpck_require__(37484);
 const github_1 = __nccwpck_require__(69248);
 const manifest_1 = __nccwpck_require__(25546);
-const packageJson = __nccwpck_require__(8330);
+const package_version_1 = __nccwpck_require__(24158);
 const DEFAULT_CONFIG_FILE = 'release-please-config.json';
 const DEFAULT_MANIFEST_FILE = '.release-please-manifest.json';
 const DEFAULT_GITHUB_API_URL = 'https://api.github.com';
 const DEFAULT_GITHUB_GRAPHQL_URL = 'https://api.github.com';
 const DEFAULT_GITHUB_SERVER_URL = 'https://github.com';
-const VERSION = packageJson.version;
 function parseInputs() {
     return {
         token: core.getInput('token', { required: true }),
@@ -108361,7 +108371,7 @@ function loadOrBuildManifest(github, inputs) {
 }
 /** Run release-please using GitHub Action inputs and outputs. */
 async function main(fetchOverride) {
-    core.info(`Running release-please version: ${VERSION}`);
+    core.info(`Running release-please version: ${package_version_1.VERSION}`);
     const inputs = parseInputs();
     const github = await getGitHubInstance(inputs, fetchOverride);
     if (!inputs.skipGitHubRelease) {

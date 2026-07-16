@@ -36,6 +36,7 @@ import {logger as defaultLogger} from './util/logger';
 import {graphql} from '@octokit/graphql';
 import {HttpsProxyAgent} from 'https-proxy-agent';
 import {HttpProxyAgent} from 'http-proxy-agent';
+import {VERSION} from './package-version';
 
 export const GH_API_URL = 'https://api.github.com';
 export const GH_GRAPHQL_URL = 'https://api.github.com';
@@ -183,7 +184,6 @@ export class GitHubApi {
   static async create(options: GitHubCreateOptions): Promise<GitHubApi> {
     const apiUrl = options.apiUrl ?? GH_API_URL;
     const graphqlUrl = options.graphqlUrl ?? GH_GRAPHQL_URL;
-    const releasePleaseVersion = require('../../package.json').version;
     const apis = options.octokitAPIs ?? {
       octokit: new Octokit({
         baseUrl: apiUrl,
@@ -196,7 +196,7 @@ export class GitHubApi {
       request: request.defaults({
         baseUrl: apiUrl,
         headers: {
-          'user-agent': `release-please/${releasePleaseVersion}`,
+          'user-agent': `release-please/${VERSION}`,
           Authorization: `token ${options.token}`,
         },
         fetch: options.fetch,
@@ -208,7 +208,7 @@ export class GitHubApi {
           fetch: options.fetch,
         },
         headers: {
-          'user-agent': `release-please/${releasePleaseVersion}`,
+          'user-agent': `release-please/${VERSION}`,
           Authorization: `token ${options.token}`,
           'content-type': 'application/vnd.github.v3+json',
         },
