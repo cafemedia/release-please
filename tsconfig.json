@@ -9,6 +9,7 @@
     "typeRoots": ["./typings", "./node_modules/@types"]
   },
   "include": [
+    "action/**/*.ts",
     "typings/**/*.d.ts",
     "src/**/*.ts",
     "test/**/*.ts",

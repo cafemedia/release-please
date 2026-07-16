@@ -1,0 +1,79 @@
+name: 'release-please'
+description: 'Automated releases based on conventional commits'
+author: 'Google LLC and contributors'
+inputs:
+  token:
+    description: 'GitHub token for creating and grooming release PRs, defaults to secrets.GITHUB_TOKEN'
+    required: false
+    default: ${{ github.token }}
+  release-type:
+    description: 'Release strategy to use when not loading a manifest configuration'
+    required: false
+    default: ''
+  path:
+    description: "Create a release from a path other than the repository's root"
+    required: false
+    default: ''
+  target-branch:
+    description: 'Branch against which to open the release PR; detected by default'
+    required: false
+    default: ''
+  config-file:
+    description: 'Path to the manifest configuration file'
+    required: false
+    default: ''
+  manifest-file:
+    description: 'Path to the release manifest file'
+    required: false
+    default: ''
+  repo-url:
+    description: 'GitHub repository in owner/name format'
+    required: false
+    default: ${{ github.repository }}
+  github-api-url:
+    description: 'GitHub REST API URL'
+    required: false
+    default: ${{ github.api_url }}
+  github-graphql-url:
+    description: 'GitHub GraphQL API URL'
+    required: false
+    default: ${{ github.graphql_url }}
+  fork:
+    description: 'Whether to send the pull request from a fork'
+    required: false
+    default: false
+  include-component-in-tag:
+    description: 'Whether to prefix tags and branches with the component name'
+    required: false
+    default: false
+  proxy-server:
+    description: 'Proxy server in host:port format'
+    required: false
+    default: ''
+  skip-github-release:
+    description: 'Whether to skip creating GitHub releases'
+    required: false
+    default: false
+  skip-github-pull-request:
+    description: 'Whether to skip opening or updating release pull requests'
+    required: false
+    default: false
+  skip-labeling:
+    description: 'Whether to skip pull request labeling'
+    required: false
+    default: false
+  changelog-host:
+    description: 'Protocol and host where commits are available'
+    required: false
+    default: ${{ github.server_url }}
+  versioning-strategy:
+    description: 'Versioning strategy to use'
+    required: false
+    default: 'default'
+  release-as:
+    description: 'Version to release as'
+    required: false
+    default: ''
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

@@ -208,7 +208,21 @@ There are a variety of ways you can deploy release-please:
 
 ### GitHub Action (recommended)
 
-The easiest way to run Release Please is as a GitHub action. Please see [googleapis/release-please-action](https://github.com/googleapis/release-please-action) for installation and configuration instructions.
+This repository includes a Node 24 GitHub Action entrypoint, so the customized
+Release Please core and its action wrapper can be consumed from the same ref:
+
+```yaml
+- uses: cafemedia/release-please@<full-commit-sha>
+  id: release
+  with:
+    token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Pin consumers to a full commit SHA. The action supports the same inputs and
+per-package outputs as
+[release-please-action v4](https://github.com/googleapis/release-please-action/tree/v4).
+The committed `dist/` bundle is built from `action/index.ts`; run
+`npm run build:action` whenever the action or core changes.
 
 ### Running as CLI
 
