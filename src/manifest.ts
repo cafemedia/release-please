@@ -248,6 +248,9 @@ export interface WorkspacePluginConfig extends ConfigurablePluginType {
 export interface NodeWorkspacePluginConfig extends WorkspacePluginConfig {
   updatePeerDependencies?: boolean;
 }
+export interface UvWorkspacePluginConfig extends ConfigurablePluginType {
+  type: 'uv-workspace';
+}
 export interface GroupPriorityPluginConfig extends ConfigurablePluginType {
   groups: string[];
 }
@@ -258,7 +261,8 @@ export type PluginType =
   | LinkedVersionPluginConfig
   | SentenceCasePluginConfig
   | WorkspacePluginConfig
-  | NodeWorkspacePluginConfig;
+  | NodeWorkspacePluginConfig
+  | UvWorkspacePluginConfig;
 
 /**
  * This is the schema of the manifest config json
@@ -737,7 +741,8 @@ export class Manifest {
       strategies = await plugin.preconfigure(
         strategies,
         commitsPerPath,
-        releasesByPath
+        releasesByPath,
+        commits
       );
     }
 

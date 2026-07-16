@@ -65,12 +65,16 @@ export abstract class ManifestPlugin {
   /**
    * Pre-configure strategies.
    * @param {Record<string, Strategy>} strategiesByPath Strategies indexed by path
+   * @param {Record<string, Commit[]>} _commitsByPath Commits indexed by path
+   * @param {Record<string, Release>} _releasesByPath Releases indexed by path
+   * @param {Commit[]} _commits All commits collected for the manifest
    * @returns {Record<string, Strategy>} Updated strategies indexed by path
    */
   async preconfigure(
     strategiesByPath: Record<string, Strategy>,
     _commitsByPath: Record<string, Commit[]>,
-    _releasesByPath: Record<string, Release>
+    _releasesByPath: Record<string, Release>,
+    _commits?: Commit[]
   ): Promise<Record<string, Strategy>> {
     return strategiesByPath;
   }

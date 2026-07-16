@@ -26,6 +26,7 @@ import {ManifestPlugin} from '../../src/plugin';
 import {GitHub} from '../../src';
 import {GroupPriority} from '../../src/plugins/group-priority';
 import {NodeWorkspace} from '../../src/plugins/node-workspace';
+import {UvWorkspace} from '../../src/plugins/uv-workspace';
 
 describe('PluginFactory', () => {
   let github: GitHub;
@@ -42,6 +43,7 @@ describe('PluginFactory', () => {
       'cargo-workspace',
       'maven-workspace',
       'node-workspace',
+      'uv-workspace',
     ];
     const repositoryConfig: RepositoryConfig = {
       '.': {releaseType: 'simple'},
@@ -117,12 +119,24 @@ describe('PluginFactory', () => {
       expect(plugin).to.not.be.undefined;
       expect(plugin).instanceof(NodeWorkspace);
     });
+    it('should build a uv workspace plugin', () => {
+      const plugin = buildPlugin({
+        github,
+        type: 'uv-workspace',
+        targetBranch: 'target-branch',
+        repositoryConfig,
+        manifestPath: '.manifest.json',
+        separatePullRequests: true,
+      });
+      expect(plugin).instanceof(UvWorkspace);
+    });
   });
   describe('getPluginTypes', () => {
     it('should return default types', () => {
       const defaultTypes: PluginType[] = [
         'cargo-workspace',
         'node-workspace',
+        'uv-workspace',
         'linked-versions',
       ];
 

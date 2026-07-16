@@ -265,7 +265,9 @@ and post-processors for the `Strategy` implementations.
 We provide a [`ManifestPlugin` interface][plugin] that has 2 lifecycle hooks.
 
 The first is the `preconfigure` hook, which allows making changes to a `Strategy`'s
-configuration. The second is the `run` (post-processor) hook, which allows making changes
+configuration. It receives commits grouped by configured component as well as the raw
+commits collected for the manifest, so plugins can account for changes outside configured
+component paths. The second is the `run` (post-processor) hook, which allows making changes
 to candidate release pull requests before they are created.
 
 ### Configuration schemas

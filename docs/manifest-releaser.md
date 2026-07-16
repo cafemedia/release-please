@@ -487,6 +487,10 @@ A `ManifestPlugin` instance has these resources available:
   configured for the monorepo
 - `this.targetBranch`: a `string` representing the target branch of the release
 
+The optional `preconfigure` hook receives strategies, commits grouped by configured
+component path, releases grouped by path, and all raw commits collected for the
+manifest. It runs before component release pull requests are built.
+
 It must implement a `run` method which receives one argument (an array containing the
 candidate release pull requests) and returns an array of post-processed candidate
 pull requests. The plugin may choose to merge multiple pull requests into an
@@ -583,6 +587,36 @@ If you have additional `pom.xml` files that are not directly configured in your
 manifest and you want to skip updating them, then you can set the
 `considerAllArtifacts` option to `false`. If you do so, the plugin will only
 look at the `pom.xml` files configured in the manifest.
+
+### uv-workspace
+
+The `uv-workspace` plugin builds a graph from the projects listed in the root
+`[tool.uv.workspace]` table. It recognizes direct dependencies, optional
+dependencies, dependency groups, and the legacy `tool.uv.dev-dependencies`
+list when the dependency also has a `tool.uv.sources` entry with
+`workspace = true`.
+
+When a commit changes an internal workspace package, the commit is applied to
+every configured release component that transitively depends on that package.
+Internal packages do not need to be configured as release components. This is
+useful when workspace applications are released or deployed independently but
+share packages that are never published on their own.
+
+The affected components continue to use their configured release strategies,
+versions, and separate or combined pull request settings. As with other
+release-please changes, a propagated commit must use a releasable conventional
+commit type to produce a release pull request.
+
+```json
+{
+  "plugins": ["uv-workspace"],
+  "packages": {
+    "apps/worker": {
+      "release-type": "simple"
+    }
+  }
+}
+```
 
 ### linked-versions
 

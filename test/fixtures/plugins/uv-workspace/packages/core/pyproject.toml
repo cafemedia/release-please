@@ -1,0 +1,4 @@
+[project]
+name = "internal_core"
+version = "1.0.0"
+dependencies = []

@@ -1,0 +1,12 @@
+[project]
+name = "dev-consumer"
+version = "1.0.0"
+dependencies = []
+
+[dependency-groups]
+dev = ["internal-core"]
+
+[tool.uv.sources]
+internal-core = [
+  { workspace = true, marker = "python_version >= '3.11'" },
+]

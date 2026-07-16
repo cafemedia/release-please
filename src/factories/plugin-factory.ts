@@ -31,6 +31,7 @@ import {SentenceCase} from '../plugins/sentence-case';
 import {GroupPriority} from '../plugins/group-priority';
 import {Logger} from '../util/logger';
 import {WorkspacePluginOptions} from '../plugins/workspace';
+import {UvWorkspace} from '../plugins/uv-workspace';
 
 export interface PluginFactoryOptions {
   type: PluginType;
@@ -106,6 +107,13 @@ const pluginFactories: Record<string, PluginBuilder> = {
           (options.type as WorkspacePluginOptions).merge ??
           !options.separatePullRequests,
       }
+    ),
+  'uv-workspace': options =>
+    new UvWorkspace(
+      options.github,
+      options.targetBranch,
+      options.repositoryConfig,
+      options.logger
     ),
   'sentence-case': options =>
     new SentenceCase(

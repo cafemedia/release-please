@@ -1,0 +1,17 @@
+[project]
+name = "workspace-root"
+version = "0.0.0"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+  "apps/deployable",
+  "apps/direct",
+  "apps/dev-consumer",
+  "apps/unaffected",
+  "packages/middle",
+  "packages/core",
+]

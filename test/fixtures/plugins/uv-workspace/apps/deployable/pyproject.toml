@@ -1,0 +1,10 @@
+[project]
+name = "deployable-app"
+version = "1.0.0"
+dependencies = ["internal-middle"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+internal-middle = { workspace = true }

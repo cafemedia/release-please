@@ -1,0 +1,10 @@
+[project]
+name = "direct-app"
+version = "1.0.0"
+dependencies = []
+
+[project.optional-dependencies]
+feature = ["internal.core @ https://example.invalid/internal-core.whl"]
+
+[tool.uv.sources]
+internal_core = { workspace = true }

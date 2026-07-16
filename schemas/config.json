@@ -385,6 +385,18 @@
                 }
               },
               {
+                "description": "Configuration for the `uv-workspace` plugin.",
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "description": "The name of the plugin.",
+                    "type": "string",
+                    "enum": ["uv-workspace"]
+                  }
+                },
+                "required": ["type"]
+              },
+              {
                 "description": "Configuration for various `group-priority` plugin",
                 "type": "object",
                 "properties": {

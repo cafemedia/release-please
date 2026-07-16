@@ -1,0 +1,4 @@
+[project]
+name = "unaffected-app"
+version = "1.0.0"
+dependencies = ["internal-core"]

@@ -1,0 +1,9 @@
+[project]
+name = "internal-middle"
+version = "1.0.0"
+dependencies = [
+  "internal-core[feature]>=1.0; python_version >= '3.11'",
+]
+
+[tool.uv.sources]
+internal-core = { workspace = true }

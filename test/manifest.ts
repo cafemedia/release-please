@@ -3273,6 +3273,9 @@ describe('Manifest', () => {
         );
         const pullRequests = await manifest.buildPullRequests();
         expect(pullRequests).not.empty;
+        const preconfigureArgs = mockPlugin.preconfigure.firstCall
+          .args as unknown[];
+        expect(preconfigureArgs[3]).to.be.an('array').and.not.empty;
         sinon.assert.calledOnce(mockPlugin.run);
       });
 
